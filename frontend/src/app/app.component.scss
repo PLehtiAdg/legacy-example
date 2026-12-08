@@ -1,0 +1,24 @@
+.kopfzeile {
+  padding: 4px 10px;
+
+  .navbar-brand {
+    font-size: 16px;
+  }
+}
+
+.benutzer {
+  font-size: 11px;
+
+  a {
+    color: #fff;
+    text-decoration: underline;
+  }
+}
+
+.fusszeile {
+  margin-top: 30px;
+  padding: 5px;
+  font-size: 10px;
+  color: #999;
+  text-align: center;
+}

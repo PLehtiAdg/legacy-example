@@ -1,0 +1,15 @@
+<div class="container login-box">
+  <h4>Anmeldung</h4>
+  <form (ngSubmit)="anmelden()">
+    <div class="form-group">
+      <label for="benutzername">Benutzername</label>
+      <input id="benutzername" name="benutzername" type="text" class="form-control" [(ngModel)]="benutzername" autocomplete="username">
+    </div>
+    <div class="form-group">
+      <label for="passwort">Passwort</label>
+      <input id="passwort" name="passwort" type="password" class="form-control" [(ngModel)]="passwort" autocomplete="current-password">
+    </div>
+    <button type="submit" class="btn btn-success">Anmelden</button>
+  </form>
+  <alert type="danger" *ngIf="fehler" class="d-block mt-3">{{fehler}}</alert>
+</div>

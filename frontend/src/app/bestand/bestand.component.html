@@ -1,0 +1,36 @@
+<div class="container seite">
+  <a href="javascript:void(0)" (click)="zurueck()" class="zurueck-link">&laquo; zur&uuml;ck zum Artikel</a>
+
+  <h4>Bestand in den Filialen</h4>
+  <p *ngIf="artikel"><b>{{artikel.name}}</b><br>PZN {{artikel.pzn}}, {{artikel.packungsgroesse}}</p>
+
+  <alert type="danger" *ngIf="fehler" class="d-block mt-3">{{fehler}}</alert>
+
+  <div class="table-responsive" *ngIf="bestaende">
+    <table class="table table-sm table-bordered bestand-tabelle">
+      <thead>
+        <tr>
+          <th>Nr.</th>
+          <th>Filiale</th>
+          <th>Bestand</th>
+          <th>Stand</th>
+          <th>Adresse</th>
+          <th>Telefon</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let b of bestaende">
+          <td>{{b.filialNr}}</td>
+          <td>{{b.filiale}}</td>
+          <td>
+            <span *ngIf="b.menge > 0" class="badge badge-success">{{b.menge}} Stk.</span>
+            <span *ngIf="b.menge <= 0" class="badge badge-danger">nicht vorr&auml;tig</span>
+          </td>
+          <td>{{formatDatum(b.aktualisiert)}}</td>
+          <td>{{b.strasse}}, {{b.plz}} {{b.ort}}</td>
+          <td>{{b.telefon}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

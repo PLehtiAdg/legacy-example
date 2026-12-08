@@ -1,0 +1,10 @@
+<nav class="navbar navbar-dark bg-success kopfzeile">
+  <a class="navbar-brand" routerLink="/suche">Linden-Apotheke <small>{{title}}</small></a>
+  <span class="navbar-text benutzer" *ngIf="authService.isLoggedIn()">
+    {{authService.getBenutzerName()}} | <a href="javascript:void(0)" (click)="abmelden()">Abmelden</a>
+  </span>
+</nav>
+
+<router-outlet></router-outlet>
+
+<div class="fusszeile">Version {{version}}</div>

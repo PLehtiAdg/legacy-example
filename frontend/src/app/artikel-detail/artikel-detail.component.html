@@ -1,0 +1,23 @@
+<div class="container seite">
+  <a href="javascript:void(0)" (click)="zurueck()" class="zurueck-link">&laquo; zur&uuml;ck zur Suche</a>
+
+  <alert type="danger" *ngIf="fehler" class="d-block mt-3">{{fehler}}</alert>
+
+  <div *ngIf="artikel">
+    <h4>Artikeldetails</h4>
+    <table class="table table-bordered table-sm detail-tabelle">
+      <tr><th>PZN</th><td>{{artikel.pzn}}</td></tr>
+      <tr><th>Artikel</th><td>{{artikel.name}}</td></tr>
+      <tr><th>Wirkstoff</th><td>{{artikel.wirkstoff}}</td></tr>
+      <tr><th>St&auml;rke</th><td>{{artikel.staerke}}</td></tr>
+      <tr><th>Darreichungsform</th><td>{{artikel.darreichungsform}}</td></tr>
+      <tr><th>Packungsgr&ouml;&szlig;e</th><td>{{artikel.packungsgroesse}} <span *ngIf="artikel.normgroesse">({{artikel.normgroesse}})</span></td></tr>
+      <tr><th>Hersteller</th><td>{{artikel.hersteller}}</td></tr>
+      <tr><th>Abgabe</th><td>{{abgabeText(artikel.abgabestatus)}}</td></tr>
+      <tr><th>AVP</th><td>{{artikel.avp | number:'1.2-2'}} &euro;</td></tr>
+      <tr><th>K&uuml;hlartikel</th><td>{{artikel.kuehlartikel ? 'ja' : 'nein'}}</td></tr>
+    </table>
+
+    <button class="btn btn-success" (click)="bestandAnzeigen()">Bestand anzeigen</button>
+  </div>
+</div>
